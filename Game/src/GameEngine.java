@@ -28,6 +28,7 @@ public class GameEngine extends JPanel implements ActionListener, KeyListener {
     private int[] randomHeights = new int[33];
 
     private boolean gameOver = false;
+    private ScoreTracker scoreTracker;
     private JButton button = new JButton("RESTART");
 
     public GameEngine() {
@@ -35,6 +36,7 @@ public class GameEngine extends JPanel implements ActionListener, KeyListener {
         bird = new Bird(150, 250);
 
         pipes = new ArrayList<>();
+        scoreTracker = new ScoreTracker();
 
         //random = new Random();
 
@@ -101,6 +103,16 @@ public class GameEngine extends JPanel implements ActionListener, KeyListener {
             pipe.move();
         }
 
+        for (Pipe pipe : pipes) {
+
+            if (!pipe.isTop && !pipe.scored &&
+                pipe.x + pipe.width < bird.x) {
+        
+                scoreTracker.addPoint();
+                pipe.scored = true;
+            }
+        }
+
         
         pipes.removeIf(pipe -> pipe.x + pipe.width < 0);
 
@@ -159,22 +171,30 @@ public class GameEngine extends JPanel implements ActionListener, KeyListener {
         }
 
 
-    check++;
-    if (check % 20 == 0) {
-        for (int i = 0; i < randomHeights.length; i++) {
-            randomHeights[i] = (int)(75 * Math.random() + 1);
+        check++;
+        if (check % 20 == 0) {
+            for (int i = 0; i < randomHeights.length; i++) {
+                randomHeights[i] = (int)(75 * Math.random() + 1);
+                }
             }
-        }
-    
+        
         g.setColor(Color.WHITE);
-    for (int i = 0, idx = 0; i < 825; i += 25, idx++) {
-        int x = randomHeights[idx];
-        g.fillOval(800 - i, 515 - x, 50, x);
-    }
-    
-    g.setColor(Color.GREEN);
-    g.fillRect(0,515,800,85);
-   
+        for (int i = 0, idx = 0; i < 825; i += 25, idx++) {
+            int x = randomHeights[idx];
+            g.fillOval(800 - i, 515 - x, 50, x);
+        }
+        
+        g.setColor(Color.GREEN);
+        g.fillRect(0,515,800,85);
+
+        g.setColor(Color.BLACK);
+        g.setFont(new Font("Arial", Font.BOLD, 35));
+        
+        g.drawString("Score: " + scoreTracker.getScore(), 30, 50);
+        
+        g.setFont(new Font("Arial", Font.BOLD, 20));
+        
+        g.drawString("Best: " + scoreTracker.getHighScore(), 30, 80);
 
         if (gameOver) {
 
@@ -192,6 +212,11 @@ public class GameEngine extends JPanel implements ActionListener, KeyListener {
         bird.x = 150;
         bird.velocity = 0;
         pipes.clear();
+        pipeSpawnTimer = 0;
+
+        scoreTracker.reset();
+
+        repaint();
     }
 
 
