@@ -39,11 +39,26 @@ public class GameEngine extends JPanel implements ActionListener, KeyListener {
         scoreTracker = new ScoreTracker();
 
         //random = new Random();
+        
 
         setBackground(Color.CYAN);
 
         setFocusable(true);
         addKeyListener(this);
+
+        button.setBounds(300, 200, 180, 100);
+        button.setBackground(Color.RED);
+        button.setForeground(Color.YELLOW);
+        button.setOpaque(true);
+        button.setBorderPainted(false);
+        button.setVisible(false);
+    
+        button.addActionListener(a -> {
+            resetGame();
+        });
+    
+        this.setLayout(null);
+        this.add(button);
 
         timer = new Timer(16, this);
         timer.start();
@@ -55,13 +70,6 @@ public class GameEngine extends JPanel implements ActionListener, KeyListener {
 
 
         if (gameOver) {
-            button.setBounds(300,200,180,100);
-            button.setBackground(Color.RED);
-            button.setForeground(Color.YELLOW);
-            button.addActionListener(a -> {
-            resetGame();
-            });
-            this.add(button);
             button.setVisible(true);
             repaint();
             return;
