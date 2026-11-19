@@ -9,6 +9,7 @@ public class Pipe {
     int speed = 5;
 
     boolean isTop;
+    boolean scored = false;
 
     public Pipe(int x, int y, int height, boolean isTop) {
         this.x = x;
