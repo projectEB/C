@@ -24,6 +24,7 @@ public class GameEngine extends JPanel implements ActionListener, KeyListener {
     private int pipeGap = 180;
 
     private int pipeSpawnTimer = 0;
+    private int pipeDistance = 500;
 
     private int[] randomHeights = new int[33];
 
@@ -81,7 +82,8 @@ public class GameEngine extends JPanel implements ActionListener, KeyListener {
     
         pipeSpawnTimer++;
 
-        if (pipeSpawnTimer >= 100) {
+        if (pipes.isEmpty() || 
+        pipes.get(pipes.size() - 1).x <= screenWidth - pipeDistance) {
 
             int topHeight = 50 + (int)(250*Math.random()+1);
 
