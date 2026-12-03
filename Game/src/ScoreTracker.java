@@ -11,6 +11,14 @@ public class ScoreTracker {
         }
     }
 
+    public void doubleAdd() {
+        score+=2;
+
+        if (score > highScore) {
+            highScore = score;
+        }
+    }
+
     public int getScore() {
         return score;
     }
