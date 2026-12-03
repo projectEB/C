@@ -7,6 +7,7 @@ public class Bird {
    int height = 50;
 
    double velocity = 0;
+   double micro = -4.5;
    double gravity = 0.5;
    double flapStrength = -9;
 
@@ -24,6 +25,9 @@ public class Bird {
    public void update() {
        velocity += gravity;
        y += velocity;
+   }
+   public void microFlap() {
+        velocity = micro;
    }
 
   
